@@ -1,0 +1,15 @@
+name: Dependabot Auto-Merge
+on: pull_request
+jobs:
+  auto-merge:
+    uses: meedan/.github/.github/workflows/dependabot-auto-merge.yml@dependabot-auto-merge-v1
+    secrets: inherit
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+    with:
+      required-checks: |
+        unit-tests
+      deploy-dispatch: |
+        deploy-qa
